@@ -4393,7 +4393,7 @@ function _pwUpdateGrade(n,key){
   } else {
     pct = (PW_CH_PCT[key]||PW_CH_PCT['all']);
   }
-  pwRenderGradeBars('pw-week-bars',n,pct);
+  pwRenderGradeBars('pw-week-bars',n,pct,counts);
   var ss = Math.round(n*(pct[1]+pct[2]+pct[3])/100);
   var ssPct = ((pct[1]+pct[2]+pct[3])).toFixed(1);
   var fn = document.getElementById('pw-grade-fn');
@@ -4421,9 +4421,8 @@ function pwGradeTab(bt,btn){
   });
   var sel=document.getElementById('pw-ch-select'); if(sel) sel.value='all';
   var note=document.getElementById('pw-ch-note'); if(note) note.style.display='none';
-  /* 2026/07/13 修正：改用當週實際 btypeN（而非跟當週無關的全域備援數字），且 0 人時顯示無資料，不套用錯誤比例 */
   var w=PW_WEEKS[_pwCurrentWeek]||{};
-  var n=(w.btypeN&&typeof w.btypeN[bt]==='number')?w.btypeN[bt]:0;
+  var n=(w.btypeN&&typeof w.btypeN[bt]==='number')?w.btypeN[bt]:(PW_BTYPE_N[bt]||0);
   if(n===0){
     var bars=document.getElementById('pw-week-bars');
     if(bars) bars.innerHTML='<div style="padding:20px 0;text-align:center;color:#888;font-size:13px;">📊 本週此管道 0 人，無月齡資料</div>';
@@ -4457,7 +4456,7 @@ function pwChannelFilter(ch){
   if(note){note.textContent='篩選：'+ch+'　本週 '+n+' 人';note.style.display='inline';}
   var w = PW_WEEKS[_pwCurrentWeek]||{};
   var parentBt = PW_CH_BTYPE_MAP[ch];
-  var hasOwn = !!(w.chGradeOverride&&w.chGradeOverride[ch]) || !!PW_CH_PCT[ch];
+  var hasOwn = !!(w.gradeCounts&&w.gradeCounts[ch]) || !!(w.chGradeOverride&&w.chGradeOverride[ch]) || !!PW_CH_PCT[ch];
   var hasParentReal = parentBt && w.chGradeOverride && w.chGradeOverride[parentBt];
   var hasParentEst = parentBt && PW_CH_PCT[parentBt];
   if(!hasOwn && !hasParentReal && !hasParentEst){
@@ -4479,18 +4478,18 @@ function pwChannelFilter(ch){
   _pwUpdateGrade(n,ch);
 }
 
-function pwRenderGradeBars(containerId,total,pct){
+function pwRenderGradeBars(containerId,total,pct,counts){
   var el=document.getElementById(containerId); if(!el) return;
   if(!pct) pct=PW_CH_PCT['all'];
   var html='';
   PW_GRADES.forEach(function(lbl,i){
-    var p=pct[i]; var n=Math.round(total*p/100);
+    var p=pct[i]; var n=counts?counts[i]:Math.round(total*p/100);
     var isss=(i>=1&&i<=3);
     html+='<div class="grade-row">'+
       '<div class="grade-lbl" style="'+(isss?'font-weight:700;color:#b91c1c;':'')+'">'+lbl+'</div>'+
       '<div class="grade-bar-bg"><div class="grade-bar-fill" style="width:'+p+'%;background:'+PW_GRADE_BARS[i]+';"></div></div>'+
       '<div class="grade-pct" style="'+(isss?'color:#b91c1c;font-weight:700;':'')+'\">'+(p>0?p.toFixed(1)+'%':'—')+'</div>'+
-      '<div class="grade-n">≈'+n+'</div>'+
+      '<div class="grade-n">'+(counts?'':'≈')+n+'</div>'+
       '</div>';
   });
   el.innerHTML=html;
@@ -4557,9 +4556,8 @@ function pwGradeTab(bt,btn){
   });
   var sel=document.getElementById('pw-ch-select'); if(sel) sel.value='all';
   var note=document.getElementById('pw-ch-note'); if(note) note.style.display='none';
-  /* 2026/07/13 修正：改用當週實際 btypeN（而非跟當週無關的全域備援數字），且 0 人時顯示無資料，不套用錯誤比例 */
   var w=PW_WEEKS[_pwCurrentWeek]||{};
-  var n=(w.btypeN&&typeof w.btypeN[bt]==='number')?w.btypeN[bt]:0;
+  var n=(w.btypeN&&typeof w.btypeN[bt]==='number')?w.btypeN[bt]:(PW_BTYPE_N[bt]||0);
   if(n===0){
     var bars=document.getElementById('pw-week-bars');
     if(bars) bars.innerHTML='<div style="padding:20px 0;text-align:center;color:#888;font-size:13px;">📊 本週此管道 0 人，無月齡資料</div>';
@@ -4593,7 +4591,7 @@ function pwChannelFilter(ch){
   if(note){note.textContent='篩選：'+ch+'　本週 '+n+' 人';note.style.display='inline';}
   var w = PW_WEEKS[_pwCurrentWeek]||{};
   var parentBt = PW_CH_BTYPE_MAP[ch];
-  var hasOwn = !!(w.chGradeOverride&&w.chGradeOverride[ch]) || !!PW_CH_PCT[ch];
+  var hasOwn = !!(w.gradeCounts&&w.gradeCounts[ch]) || !!(w.chGradeOverride&&w.chGradeOverride[ch]) || !!PW_CH_PCT[ch];
   var hasParentReal = parentBt && w.chGradeOverride && w.chGradeOverride[parentBt];
   var hasParentEst = parentBt && PW_CH_PCT[parentBt];
   if(!hasOwn && !hasParentReal && !hasParentEst){
@@ -4615,18 +4613,18 @@ function pwChannelFilter(ch){
   _pwUpdateGrade(n,ch);
 }
 
-function pwRenderGradeBars(containerId,total,pct){
+function pwRenderGradeBars(containerId,total,pct,counts){
   var el=document.getElementById(containerId); if(!el) return;
   if(!pct) pct=PW_CH_PCT['all'];
   var html='';
   PW_GRADES.forEach(function(lbl,i){
-    var p=pct[i]; var n=Math.round(total*p/100);
+    var p=pct[i]; var n=counts?counts[i]:Math.round(total*p/100);
     var isss=(i>=1&&i<=3);
     html+='<div class="grade-row">'+
       '<div class="grade-lbl" style="'+(isss?'font-weight:700;color:#b91c1c;':'')+'">'+lbl+'</div>'+
       '<div class="grade-bar-bg"><div class="grade-bar-fill" style="width:'+p+'%;background:'+PW_GRADE_BARS[i]+';"></div></div>'+
       '<div class="grade-pct" style="'+(isss?'color:#b91c1c;font-weight:700;':'')+'">'+(p>0?p.toFixed(1)+'%':'—')+'</div>'+
-      '<div class="grade-n">≈'+n+'</div></div>';
+      '<div class="grade-n">'+(counts?'':'≈')+n+'</div></div>';
   });
   el.innerHTML=html;
 }
