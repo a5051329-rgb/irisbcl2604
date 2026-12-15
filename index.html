@@ -237,6 +237,13 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .campaign-grade-table{width:100%;border-collapse:collapse;font-size:11.5px;}
 .campaign-grade-table th,.campaign-grade-table td{padding:3px 2px;border-bottom:1px solid #f1ebe7;text-align:right;color:#665650;}
 .campaign-grade-table th:first-child,.campaign-grade-table td:first-child{text-align:left;}
+.campaign-grade-table.campaign-opening-table :is(th,td){text-align:center;vertical-align:middle;}
+.campaign-observation-heading{font-size:15px;}
+.campaign-w37-observation{font-size:14px;line-height:1.7;}
+.campaign-w37-observation .campaign-observation-heading{font-size:17px;}
+.campaign-w37-observation .campaign-opening-table{font-size:12.5px;}
+.campaign-w37-observation .campaign-reason-list{margin:4px 0 0;padding-left:18px;}
+.campaign-w37-observation .campaign-reason-list li+li{margin-top:7px;}
 .campaign-grade-table th{font-weight:600;color:#8a7770;}
 .campaign-review-heading{margin:16px 0 10px;font-size:16px;color:#593b2e;}
 .campaign-phase-comparison{margin:14px 0;padding:12px;border:1px solid #eadfd8;border-radius:10px;background:#fff;}
@@ -765,6 +772,18 @@ function renderEventPies(){
   });
 }
 var CAMPAIGN_WEEK_HISTORY = {
+  W37:{
+    week:13,range:'12/7–12/13',total:487,prev:459,score:'1.37',dates:["12/7","12/8","12/9","12/10","12/11","12/12","12/13"],
+    selfName:'巧虎育兒大調查（2611＋2612）',agencyName:'聰明育兒大作戰',
+    self:{"n":390,"cpb":"$2.10","spend":"實花 US$820.75","ss":"36.2%","ssN":141,"pregN":20,"missingN":23,"daily":[49,55,45,69,67,49,56],"ages":[["孕期",20,"5.1%"],["0–6M",35,"9.0%"],["7–12M",31,"7.9%"],["13–24M",75,"19.2%"],["25–36M",91,"23.3%"],["37–60M",96,"24.6%"],["61M+",19,"4.9%"],["生日／月齡待補",23,"5.9%"]]},
+    agency:{"n":97,"cpb":"$5.02","spend":"實花 US$487.26","ss":"30.9%","ssN":30,"pregN":12,"missingN":35,"daily":[15,14,12,11,18,13,14],"ages":[["孕期",12,"12.4%"],["0–6M",10,"10.3%"],["7–12M",10,"10.3%"],["13–24M",10,"10.3%"],["25–36M",9,"9.3%"],["37–60M",6,"6.2%"],["61M+",5,"5.2%"],["生日／月齡待補",35,"36.1%"]]},
+    judgement:'兩路共 487 BCL，較前週 459 人增加 6.1%。自操增加 65 人，廣代減少 37 人。兩路實花 US$1,308.01。以原兩路週預算 US$980 為基準校正，1＋1＝1.37。自操跨兩檔，加碼成效以新檔同期數字觀察。',
+    observations:[
+      '<b>目前的情況</b><p style="margin:5px 0;">尿布檔把日預算從 <b>US$70 提到 US$140</b>，首四日收到 <b>240 BCL</b>。比睡覺、吃飯兩檔平均的 154.5 人多 <b>55.3%</b>，沒有到兩倍。每收一筆 BCL 的成本（CPB）也從 <b>US$1.78 升到 US$2.58</b>。儀式感檔首四日收了 494 人，是四檔裡最高。</p><div style="overflow-x:auto;margin:6px 0;"><table class="campaign-grade-table campaign-opening-table" style="min-width:615px;" aria-label="四檔自操首四日與聰明育兒大作戰同期成效"><thead><tr><th scope="col">活動</th><th scope="col">日期</th><th scope="col">日預算（US$）</th><th scope="col">逐日 BCL</th><th scope="col">合計</th><th scope="col">實花（US$）</th><th scope="col">CPB（US$）</th></tr></thead><tbody><tr><th scope="row"><b>自操 2609 第 1 檔</b>－睡覺</th><td>9/14–9/17</td><td>70</td><td>32、43、42、42</td><td><b>159</b></td><td>280.64</td><td>1.77</td></tr><tr><th scope="row"><b>自操 2610 第 2 檔</b>－吃飯</th><td>10/14–10/17</td><td>70</td><td>57、44、29、20</td><td><b>150</b></td><td>268.92</td><td>1.79</td></tr><tr><th scope="row"><b>自操 2611 第 3 檔－儀式感</b></th><td>11/16–11/19</td><td>70</td><td>102、175、124、93</td><td><b>494</b></td><td>288.60</td><td>0.58</td></tr><tr><th scope="row">廣代・聰明育兒大作戰</th><td>11/16–11/19</td><td>70</td><td>40、39、32、21</td><td><b>132</b></td><td>306.31</td><td>2.32</td></tr><tr><th scope="row"><b>自操 2612 第 4 檔</b>－尿布</th><td>12/10–12/13</td><td>140</td><td>69、67、48、56</td><td><b>240</b></td><td>619.23</td><td>2.58</td></tr></tbody></table></div><small>BCL 按 8TDB 各檔標籤計算，儀式感檔原週報 500 人含 6 筆前檔綁定。廣代一列是儀式感檔上線同期，花費採 Meta 紀錄。</small>',
+      '<b>可能的原因</b><ul class="campaign-reason-list"><li><b>檔期與競價</b><br>儀式感檔在雙11後上線，尿布檔在雙12前上線。<b>廣代在雙12前就處於低檔</b>（12/7–12/9 日均 13.7 BCL），12/10–12/13 日均 14.0 BCL，維持在相近水準。廣代 11 月的對照組也是活動首週，12 月已投放一段時間。雙12競價可能影響整段期間，單靠 BCL 仍難判定影響有多大。</li><li><b>主題與參與門檻</b><br>「育兒儀式感」是偏現代的流行語，放在育兒情境裡帶來新鮮感，也可能<b>降低點開問卷的心理門檻</b>，容易讓家長好奇別人怎麼和孩子過節，也能從自家日常切入，即使沒有特定需求，也可能願意點開問卷或分享做法。尿布聚焦單一品項，家長更容易先判斷「我現在需不需要」，已有固定選擇或近期沒有換用需求的人，點開動機可能較弱。</li><li><b>贈品吸引力</b><br><b>巧虎耶誕披風</b>呼應過節、拍照和送禮的想像，可能和儀式感主題一起放大「想看看、想分享」的動機。<b>巧虎隔尿裙</b>主打功能與實用，吸引力可能更集中在當下有需求的家長。兩者對開檔成效的影響仍待後續驗證。</li></ul>'
+    ],
+    next:['<b>先試 US$100～110／日。</b> 我們想找出從 US$70 往上加到多少，BCL 還能跟著花費成比例增加，每收一筆的成本（CPB）也能維持穩定。這次投到 US$140，花費增幅已經比 BCL 增幅大，但還不能確定這就是尿布檔的預算上限，所以先試 US$100～110。<br>接下來每次只調預算約 20～30%，其他設定先固定。每階先看 3 天，遇到週末或波動大就多看幾天。能多收 BCL、每筆成本可接受，且 0–24M 占比沒掉，就再加一階。若多花了錢卻沒多收多少，就回到上一個划算的預算。','<b>找到儀式感的替代主題。</b> 儀式感檔成效好。接下來找同樣有新鮮感、家長能從日常切入、願意點開或分享的主題。用 US$70／日測試，看看能否接近儀式感檔首四日的 BCL 和 CPB。']
+  },
   W36:{
     week:12,range:'11/30–12/6',total:459,prev:572,dates:["11/30","12/1","12/2","12/3","12/4","12/5","12/6"],
     selfName:'巧虎育兒大調查',agencyName:'聰明育兒大作戰',
@@ -929,7 +948,7 @@ function renderCampaignWeek(wk){
   var obs=w.observations.map(function(x){return '<li>'+x+'</li>';}).join('');
   var next=w.next.map(function(x){return '<li>'+x+'</li>';}).join('');
   var purpose=w.purpose?'<div style="margin:9px 0 0;padding:9px 11px;background:#fff;border:1px solid #fed7aa;border-radius:8px;line-height:1.7;"><b style="color:#b91c1c;">測試目的：</b><b>'+w.purpose+'</b></div>':'';
-  body.innerHTML='<div class="campaign-alert-summary"><div class="campaign-alert-kpi"><span>兩活動 BCL</span><strong>'+w.total+'</strong><small>'+totalDelta+'</small></div><div class="campaign-alert-kpi"><span>自操 CPB</span><strong>'+w.self.cpb+'</strong><small>'+w.self.spend+'</small></div><div class="campaign-alert-kpi"><span>廣代 CPB</span><strong>'+w.agency.cpb+'</strong><small>'+w.agency.spend+'</small></div></div><div class="campaign-cards">'+campaignPastCard(w.selfName||'巧虎育兒大調查','自操',w.self,w,selfPrev,false)+campaignPastCard(w.agencyName||'健康寶貝知識王','廣代操作',w.agency,w,agencyPrev,true)+'<div class="campaign-right-column"><article class="campaign-mini-card campaign-history-card"><div class="campaign-card-top"><div class="campaign-card-name">第 '+w.week+' 週判讀</div><span class="campaign-badge" style="background:#dbeafe;color:#1d4ed8;">'+w.range+'</span></div><ul class="campaign-judgement-list"><li><b>1＋1有大於2嗎？</b>'+scoreLine+'</li><li>'+w.judgement+'</li></ul><div class="campaign-history-summary"><div><b>1＋1＝'+w.score+'</b><span>實際花費校正</span></div><div><b>'+w.total+'</b><span>兩活動BCL</span></div></div></article></div></div><div class="campaign-alert-insight" style="margin-bottom:12px;"><b style="font-size:15px;">本週投放觀察</b><ol style="margin:8px 0 0 20px;line-height:1.75;">'+obs+'</ol>'+purpose+'</div>'+campaignCompetitionMarkup(wk)+'<div class="campaign-next-step campaign-next-step-wide"><div class="campaign-next-step-title">下一步</div><ol>'+next+'</ol></div><div class="campaign-alert-insight"><b>完整週判讀｜'+w.judgement+'</b><br>自操'+w.self.n+'人、廣代'+w.agency.n+'人；CPB分別為'+w.self.cpb+'與'+w.agency.cpb+'。此內容為該週報告的歷史快照，切換週次時不會再被最新一週覆寫。</div><div class="campaign-alert-note">資料來源：BCL與月齡級別以8TDB為主；CPB需另以Meta實際花費計算。1＋1先以兩活動BCL相對單一路線週均266.9人計算，再依實際花費占預算比例校正。兩條路作戰自2026/9/14起計算。</div>';
+  body.innerHTML='<div class="campaign-alert-summary"><div class="campaign-alert-kpi"><span>兩活動 BCL</span><strong>'+w.total+'</strong><small>'+totalDelta+'</small></div><div class="campaign-alert-kpi"><span>自操 CPB</span><strong>'+w.self.cpb+'</strong><small>'+w.self.spend+'</small></div><div class="campaign-alert-kpi"><span>廣代 CPB</span><strong>'+w.agency.cpb+'</strong><small>'+w.agency.spend+'</small></div></div><div class="campaign-cards">'+campaignPastCard(w.selfName||'巧虎育兒大調查','自操',w.self,w,selfPrev,false)+campaignPastCard(w.agencyName||'健康寶貝知識王','廣代操作',w.agency,w,agencyPrev,true)+'<div class="campaign-right-column"><article class="campaign-mini-card campaign-history-card"><div class="campaign-card-top"><div class="campaign-card-name">第 '+w.week+' 週判讀</div><span class="campaign-badge" style="background:#dbeafe;color:#1d4ed8;">'+w.range+'</span></div><ul class="campaign-judgement-list"><li><b>1＋1有大於2嗎？</b>'+scoreLine+'</li><li>'+w.judgement+'</li></ul><div class="campaign-history-summary"><div><b>1＋1＝'+w.score+'</b><span>實際花費校正</span></div><div><b>'+w.total+'</b><span>兩活動BCL</span></div></div></article></div></div><div class="campaign-alert-insight'+(wk==='W37'?' campaign-w37-observation':'')+'" style="margin-bottom:12px;"><b class="campaign-observation-heading">本週投放觀察</b><ol style="margin:8px 0 0 20px;line-height:1.75;">'+obs+'</ol>'+purpose+'</div>'+campaignCompetitionMarkup(wk)+'<div class="campaign-next-step campaign-next-step-wide'+(wk==='W37'?' campaign-w37-observation':'')+'"><div class="campaign-next-step-title">'+(wk==='W37'?'3. 下一步怎麼做':'下一步')+'</div>'+'<ol>'+next+'</ol>'+'</div><div class="campaign-alert-insight"><b>完整週判讀｜'+w.judgement+'</b><br>自操'+w.self.n+'人、廣代'+w.agency.n+'人；CPB分別為'+w.self.cpb+'與'+w.agency.cpb+'。此內容為該週報告的歷史快照，切換週次時不會再被最新一週覆寫。</div><div class="campaign-alert-note">資料來源：BCL與月齡級別以8TDB為主；CPB需另以Meta實際花費計算。1＋1先以兩活動BCL相對單一路線週均266.9人計算，再依實際花費占預算比例校正。兩條路作戰自2026/9/14起計算。</div>';
 }
 function renderCampaignMonth(monthKey){
   var body=document.getElementById('campaignAlertBody');
@@ -2949,6 +2968,16 @@ var PW_GRADE_BARS=['rgba(14,122,110,.8)','rgba(30,111,184,.8)','rgba(185,28,28,.
 
 /* 週次選擇資料 */
 var PW_WEEKS = {
+  'W37': {
+    label:'W37：12/7（一）– 12/13（日）',badge:'W37 最新週｜8TDB完整至12/13',total:673,ss:208,ssPct:30.9,prev:'W36',friendAsOf:'12/13',gradeAsOf:'12/13',
+    monthAccum:1339,monthLabel:'12/1–12/13',monthDays:31,daysPassed:13,
+    btype:{自辦線上:490,自辦線下:14,主動:106,自動:0,異業:62,未分類:1},
+    chN:{"育兒大調查 2611":148,"育兒大調查 2612":242,"育兒大調查":390,"聰明育兒大作戰":97,"OA":55,"官網綁定":51,"樂飛":27,"春季舞台劇":14,"BCL貼紙":3,"明治":19,"六甲村":9,"永生":7,"未分類":1},
+    dailyLabels:["12/7","12/8","12/9","12/10","12/11","12/12","12/13"],daily:[88,99,93,104,106,85,98],
+    partner:{樂飛:27,明治:19,六甲村:9,永生:7},
+    gradeCounts:{"育兒大調查 2611":[10,15,10,25,25,38,11,14],"育兒大調查 2612":[10,20,21,50,66,58,8,9],"all":[47,62,46,100,130,146,53,89],"selfOnline":[32,45,41,87,101,102,24,58],"育兒大調查":[20,35,31,75,91,96,19,23],"聰明育兒大作戰":[12,10,10,10,9,6,5,35],"active":[4,2,4,6,22,38,17,13],"OA":[2,1,4,4,13,19,7,5],"官網綁定":[2,1,0,2,9,19,10,8],"partner":[11,15,1,6,3,0,8,18],"樂飛":[1,4,1,6,3,0,7,5],"selfOffline":[0,0,0,0,4,6,4,0],"春季舞台劇":[0,0,0,0,4,6,4,0],"BCL貼紙":[0,0,0,2,1,0,0,0],"明治":[3,9,0,0,0,0,0,7],"六甲村":[6,2,0,0,0,0,0,1],"永生":[1,0,0,0,0,0,1,5],"未分類":[0,0,0,1,0,0,0,0],"shopline":[0,0,0,0,0,0,0,0]},
+    summary:'<p><b>本週 673 BCL</b>，較前週 774 人少 101 人（−13.0%）。LINE 新增好友 1,073 人，BCL／好友比 62.7%。</p><p><b>管道拆分</b>　自辦線上 490（育兒大調查 390、聰明育兒大作戰 97、BCL貼紙 3），自辦線下 14（春季舞台劇），主動 106（OA 55、官網 51），異業 62（樂飛 27、明治 19、六甲村 9、永生 7），未分類 1。</p><p><b>廣告活動</b>　自操舊檔 2611 有 148 BCL，新檔 2612 有 242 BCL。廣代 97 BCL，較前週少 37 人。兩路合計 487 BCL，較前週增加 28 人（＋6.1%）。自操實花 US$820.75、CPB US$2.10，代操實花 US$487.26、CPB US$5.02。2612 新檔 12/10–12/13 實花 US$619.23、同期 240 BCL，CPB US$2.58。</p><p><b>12 月累計</b>　12/1–12/13 共 1,339 BCL。</p><p style="font-size:11px;color:#888;">BCL 與 LINE 好友採 8TDB。CUBE 的逐日 BCL 及兩活動合計已核對一致。月齡按綁定月份與最小小孩出生年月計算，待補 89 人（13.2%）。</p>'
+  },
   'W36': {
     label:'W36：11/30（一）– 12/6（日）',badge:'W36 最新週｜8TDB完整至12/6',total:774,ss:257,ssPct:33.2,prev:'W35',friendAsOf:'12/6',gradeAsOf:'12/6',
     monthAccum:667,monthLabel:'12/1–12/6',monthDays:31,daysPassed:6,prevMonthAccum:300,prevMonthLabel:'11/1–11/6',
@@ -3664,8 +3693,18 @@ PW_TREND_DATA.partner.push(67);
 PW_TREND_DATA.ssPct.push(33.2);
 PW_TREND_DATA.ssN.push(257);
 PW_TREND_DATA.friend.push(1123);
+PW_TREND_DATA.labels.push('12/7–12/13');
+PW_TREND_DATA.total.push(673);
+PW_TREND_DATA.selfOnline.push(490);
+PW_TREND_DATA.selfOffline.push(14);
+PW_TREND_DATA.active.push(106);
+PW_TREND_DATA.shopline.push(0);
+PW_TREND_DATA.partner.push(62);
+PW_TREND_DATA.ssPct.push(30.9);
+PW_TREND_DATA.ssN.push(208);
+PW_TREND_DATA.friend.push(1073);
 PW_TREND_DATA.friendComplete = new Array(PW_TREND_DATA.friend.length).fill(true);
-PW_TREND_DATA.curIdx = 87;
+PW_TREND_DATA.curIdx = 88;
 
 /* 2026/09/16：8TDB 自辦線上改為「活動 → 細部來源」三級結構。
    口徑＝同一 LINE ID 的最新綁定日，對到同日、同活動的來源標籤後，各來源內去重。
@@ -3826,7 +3865,10 @@ PW_SELF_ONLINE_ACTIVITIES['聰明育兒大作戰'].total[86] = 130;
 PW_SELF_ONLINE_ACTIVITIES['聰明育兒大作戰'].total[87] = 134;
 PW_SELF_ONLINE_ACTIVITIES['BCL貼紙'].total[86] = 3;
 PW_SELF_ONLINE_ACTIVITIES['BCL貼紙'].total[87] = 3;
-var _pwCurrentWeek = 'W36';
+PW_SELF_ONLINE_ACTIVITIES['巧虎育兒大調查'].total[88] = 390;
+PW_SELF_ONLINE_ACTIVITIES['聰明育兒大作戰'].total[88] = 97;
+PW_SELF_ONLINE_ACTIVITIES['BCL貼紙'].total[88] = 3;
+var _pwCurrentWeek = 'W37';
 var _pwTrendMode = 'line';
 var _pwTrendChart = null;
 var _pwTrendRange = '4w';  /* 'all','8w','4w' */
@@ -4080,7 +4122,7 @@ function pwDrawTrendTable() {
   var from = 0;
   if(_pwTrendRange==='4w') from=Math.max(0,n-4);
   else if(_pwTrendRange==='8w') from=Math.max(0,n-8);
-  var fyMap = {52:'W1',53:'W2',54:'W3',55:'W4',56:'W5',57:'W6',58:'W7',59:'W8',60:'W9',61:'W10',62:'W11',63:'W12',64:'W13',65:'W14',66:'W15',67:'W16',68:'W17',69:'W18',70:'W19',71:'W20',72:'W21',73:'W22',74:'W23',75:'W24',76:'W25',77:'W26',78:'W27',79:'W28',80:'W29',81:'W30',82:'W31',83:'W32',84:'W33',85:'W34',86:'W35',87:'W36'};
+  var fyMap = {52:'W1',53:'W2',54:'W3',55:'W4',56:'W5',57:'W6',58:'W7',59:'W8',60:'W9',61:'W10',62:'W11',63:'W12',64:'W13',65:'W14',66:'W15',67:'W16',68:'W17',69:'W18',70:'W19',71:'W20',72:'W21',73:'W22',74:'W23',75:'W24',76:'W25',77:'W26',78:'W27',79:'W28',80:'W29',81:'W30',82:'W31',83:'W32',84:'W33',85:'W34',86:'W35',87:'W36',88:'W37'};
 
   var rowDefs = [
     {label:'週BCL合計',   key:'total',      bg:'#f5f5f3', color:'#111', bold:true},
@@ -6598,7 +6640,7 @@ const META_IMGS={
 
 <div id="pw-page"><div class="pw">
   <h1>周月報告分析</h1>
-  <div class="sub">資料來源：8TDB　　W36完整資料截至 2026/12/6｜11月完整至11/30</div>
+  <div class="sub">資料來源：8TDB　　W37完整資料截至 2026/12/13｜11月完整至11/30</div>
   <div class="mode-tabs">
     <button class="mode-tab active" onclick="pwMode('week',this)">📅 週報告</button>
     <button class="mode-tab" onclick="pwMode('month',this)">📆 月報告</button>
@@ -6612,7 +6654,8 @@ const META_IMGS={
       <span style="font-size:13px;font-weight:600;color:#444;">📅 選擇週次：</span>
       <select id="pw-week-select" onchange="pwSelectWeek(this.value)"
         style="font-size:13px;padding:6px 12px;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:#333;cursor:pointer;font-weight:500;">
-        <option value="W36" selected>W36：11/30（一）– 12/6（日）★最新完整週</option>
+        <option value="W37" selected>W37：12/7（一）– 12/13（日）★最新完整週</option>
+        <option value="W36">W36：11/30（一）– 12/6（日）</option>
         <option value="W35">W35：11/23（一）– 11/29（日）</option>
         <option value="W34">W34：11/16（一）– 11/22（日）</option>
         <option value="W33">W33：11/9（一）– 11/15（日）</option>
@@ -6649,7 +6692,7 @@ const META_IMGS={
         <option value="W2">W2：4/6（一）– 4/12（日）</option>
         <option value="W1">W1：3/30（一）– 4/5（日）</option>
       </select>
-      <span id="pw-week-badge" style="font-size:12px;padding:3px 10px;background:#eefbee;color:#166534;border-radius:20px;font-weight:600;">W36 最新週｜8TDB完整至12/6</span>
+      <span id="pw-week-badge" style="font-size:12px;padding:3px 10px;background:#eefbee;color:#166534;border-radius:20px;font-weight:600;">W37 最新週｜8TDB完整至12/13</span>
     </div>
 
     <!-- KPI 4格（動態） -->
@@ -6717,7 +6760,7 @@ const META_IMGS={
           <button onclick="pwTrendRange('8w',this)"   id="pw-range-8w"  style="font-size:11px;padding:3px 10px;border-radius:18px;border:none;cursor:pointer;background:transparent;color:#666;">近8週</button>
           <button onclick="pwTrendRange('4w',this)"   id="pw-range-4w"  style="font-size:11px;padding:3px 10px;border-radius:18px;border:none;cursor:pointer;background:#fff;color:var(--pw-blue);box-shadow:0 1px 4px rgba(0,0,0,.1);font-weight:600;">近4週</button>
         </div>
-        <span style="font-size:11px;color:#888;">FY26 W1–W2 停機期｜最新完整週 W36（11/30–12/6）</span>
+        <span style="font-size:11px;color:#888;">FY26 W1–W2 停機期｜最新完整週 W37（12/7–12/13）</span>
       </div>
 
       <div id="pw-trend-legend" style="display:flex;flex-wrap:wrap;gap:6px 12px;margin-bottom:8px;font-size:11.5px;"></div>
